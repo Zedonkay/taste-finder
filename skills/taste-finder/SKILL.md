@@ -9,6 +9,22 @@ Most people can't describe the design they want, but they react instantly and re
 
 The workflow came out of a real redesign. Every failure listed under "Traps" below actually happened. Read them before you start.
 
+## Requirements
+
+This skill handles the *process*. Design quality comes from these companion skills, so check that they're available and load them when you design the mock:
+
+| Skill ID | From | Used for |
+| --- | --- | --- |
+| `impeccable` | `pbakaus/impeccable` | Design-quality floor and critique for the mock |
+| `design-taste-frontend` | `Leonxlnx/taste-skill` | Avoiding generic, AI-looking output |
+| `emil-design-eng` (+ `animate`, `review-animations`, …) | `emilkowalski/skills` | Interaction and motion polish |
+
+You also need a way to take screenshots: a Playwright MCP (`npx -y @playwright/mcp@latest --headless`) or Playwright itself (see `scripts/shoot.mjs`). Figma MCP is optional.
+
+If any of these are missing, tell the user and offer to install them all:
+`curl -fsSL https://raw.githubusercontent.com/Zedonkay/taste-finder/main/install.sh | bash -s -- -g`
+(or run `npx skills add <repo>` for each one). Don't block on them. The loop still works without them; the mock is just weaker.
+
 ## The loop
 
 ### 1. Read their taste from what already exists (before proposing anything)

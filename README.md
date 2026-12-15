@@ -15,13 +15,33 @@ The skill also lists the traps that produced this workflow. Each one happened du
 
 ## Install
 
+Install everything, meaning taste-finder plus the design skills it relies on, globally for every agent it detects:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zedonkay/taste-finder/main/install.sh | bash -s -- -g
+```
+
+Arguments go straight to `npx skills add`. For example, `-g -a claude-code codex opencode` limits the install to those agents. Or clone the repo and run `./install.sh -g`.
+
+To install only taste-finder:
+
 ```sh
 npx skills add Zedonkay/taste-finder
 ```
 
-Or copy `skills/taste-finder/` into your agent's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, `~/.config/opencode/skills/`, …).
+## Requirements
 
-It works best alongside design skills such as [impeccable](https://github.com/pbakaus/impeccable), [taste-skill](https://github.com/Leonxlnx/taste-skill) and [Emil Kowalski's skills](https://github.com/emilkowalski/skills), plus a Playwright MCP or Playwright for screenshots.
+taste-finder handles the process. These handle the design quality:
+
+| Requirement | What it's for | Install |
+| --- | --- | --- |
+| [impeccable](https://github.com/pbakaus/impeccable) | Design-quality floor and critique | `npx skills add pbakaus/impeccable` |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | Avoiding generic, AI-looking output | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend` |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills) | Interaction and motion polish | `npx skills add emilkowalski/skills --skill emil-design-eng animate review-animations` |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) or Playwright | Screenshots of references and mocks | `npx -y @playwright/mcp@latest --headless` as an MCP server |
+| [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) (optional) | Pushing mocks into Figma | remote server `https://mcp.figma.com/mcp` |
+
+`install.sh` installs the three skills. Add the MCP servers in your agent's config. The skills CLI doesn't resolve dependencies between skills yet, so the skill itself checks for these and offers to install anything missing.
 
 ## Try the gallery
 
